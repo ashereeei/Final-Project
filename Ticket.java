@@ -1,25 +1,13 @@
 public abstract class Ticket {
-    private int ticketID;
-    private String customerName;
-    private double price;
+    private int seatNumber;
     private String bookingStatus;
 
     //Constructors
-    Ticket(int ticketID, String customerName, double price, String bookingStatus) {
-        if (ticketID > 0) {
-            this.ticketID = ticketID;
+   public Ticket(int seatNumber, String bookingStatus) {
+        if (seatNumber > 0) {
+            this.seatNumber = seatNumber;
         } else {
-            this.ticketID = 0;
-        }
-        if (customerName != null && !customerName.trim().isEmpty()) {
-            this.customerName = customerName;
-        } else {
-            this.customerName = "Unknown";
-        }
-        if (price > 0) {
-            this.price = price;
-        } else {
-            this.price = 0;
+            this.seatNumber = 0;
         }
         if (bookingStatus != null && 
             (bookingStatus.equalsIgnoreCase("Open") || 
@@ -30,36 +18,15 @@ public abstract class Ticket {
         }
     }
     //Setters & Getters
-    public void setTicketID(int id) {
-     if (id > 0) {
-            this.ticketID = id;
+    public void setSeatNumber(int number) {
+     if (number > 0) {
+            this.seatNumber= number;
         } else {
-            System.out.println("Invalid Ticket ID. ID must be greater than 0.");
+            System.out.println("Invalid Seat Number.Number must be greater than 0.");
         }
     }
-    public int getTicketID() {
-        return ticketID;
-    }
-    public void setCustomerName(String name) {
-     if (name != null && !name.trim().isEmpty()) {
-            this.customerName = name;
-        } else {
-            System.out.println("Invalid Name");
-    }
-}
-    public String getCustomerName() {
-        return customerName;
-    }
-
-    public void setPrice(double price) {
-      if (price > 0) {
-            this.price = price;
-        } else {
-            System.out.println("Invalid price. Price must be greater than 0.");
-        }
-    }
-    public double getPrice() {
-        return price;
+    public int getSeatNumber() {
+        return seatNumber;
     }
     public void setBookingStatus(String bookingStatus) {
      if (bookingStatus != null &&
@@ -74,12 +41,11 @@ public abstract class Ticket {
         return bookingStatus;
     }
    public void displayTicketInfo() {
-    System.out.println("Ticket ID: " + ticketID +
-                       "Customer Name: " + customerName +
-                       "Price: " + price +
-                       "Booking Status: " + bookingStatus +
-                       "Ticket Type: " + getTicketType());
-   }
+    System.out.println("Seat Number: " + seatNumber);
+    System.out.println("Booking Status: " + bookingStatus);
+    System.out.println("Ticket Type: " + getTicketType());
+    System.out.println("Price: " + calculatePrice());
+}
    public abstract double calculatePrice();
    public abstract String getTicketType();
 }
