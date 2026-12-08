@@ -11,7 +11,7 @@ public class VIPTicket extends Ticket {
 
     // Overrides the calculatePrice() method from Ticket
     @Override
-    public double calculatePrice() {
+    public double getPrice() {
 
         // Returns the fixed price of a VIP ticket
         return 1000.00;

@@ -11,7 +11,7 @@ public class RegularTicket extends Ticket {
 
     // Overrides the abstract calculatePrice() method from Ticket
     @Override
-    public double calculatePrice() {
+    public double getPrice() {
 
         // Returns the fixed price of a regular ticket
         return 500.00;

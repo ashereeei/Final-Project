@@ -44,8 +44,8 @@ public abstract class Ticket {
     System.out.println("Seat Number: " + seatNumber);
     System.out.println("Booking Status: " + bookingStatus);
     System.out.println("Ticket Type: " + getTicketType());
-    System.out.println("Price: " + calculatePrice());
+    System.out.println("Price: " + getPrice());
 }
-   public abstract double calculatePrice();
+   public abstract double getPrice();
    public abstract String getTicketType();
 }
