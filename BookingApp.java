@@ -6,9 +6,7 @@ public class BookingApp {
      Scanner input = new Scanner(System.in);
     //Created ticket arrays
    Ticket[] musicFestivalTickets = createTickets();
-   //displayInfo
-   displayTickets(musicFestivalTickets);
-
+ 
    int choice;
 
    do {
@@ -24,28 +22,62 @@ public class BookingApp {
     choice = input.nextInt();
 
             switch (choice) {
-                case 1:
-                    System.out.println("View Seats");
-                    break;
 
-                case 2:
-                    System.out.println("Book a Ticket");
-                    break;
+    case 1:
+        int viewChoice;
 
-                case 3:
-                    System.out.println("Thank you for using our system!");
-                    break;
+        do {
+            System.out.println("\n===== VIEW SEATS =====");
+            System.out.println("1. 9:00 AM");
+            System.out.println("2. 1:00 PM");
+            System.out.println("3. 5:00 PM");
+            System.out.println("4. Back to Main Menu");
 
-                default:
-                    System.out.println("Invalid choice. Try again.");
+            System.out.print("Select time slot: ");
+            viewChoice = input.nextInt();
+
+            if (viewChoice < 1 || viewChoice > 4) {
+                System.out.println("Invalid entry! Please try again.");
             }
 
-        } while (choice != 3);
+        } while (viewChoice < 1 || viewChoice > 4);
+
+        if (viewChoice != 4) {
+            System.out.println("\nAvailable Seats:");
+            displayTickets(musicFestivalTickets);
+        }
+
+        break;
+
+    case 2:
+        int seatNumber;
+
+        do {
+            System.out.println("\n===== BOOK A TICKET =====");
+            System.out.print("Enter seat number (1-10): ");
+            seatNumber = input.nextInt();
+
+            if (seatNumber < 1 || seatNumber > 10) {
+                System.out.println("Invalid seat number! Please try again.");
+            }
+
+        } while (seatNumber < 1 || seatNumber > 10);
+
+        System.out.println("Valid seat number!");
+
+        break;
+
+    case 3:
+        System.out.println("Thank you for using our system!");
+        break;
+
+    default:
+        System.out.println("Invalid choice. Try again.");
+    }
+    } while (choice != 3);
 
         input.close();
     }
-
-   }
 
   //tickets
   public static Ticket[] createTickets() {
@@ -63,5 +95,5 @@ public static void displayTickets(Ticket[] tickets) {
         System.out.println("Seat: " + ticket.getSeatNumber()
             + " | Status: " + ticket.getBookingStatus());
     }
+} 
 }
-
