@@ -26,7 +26,7 @@ public class BookingApp {
             System.out.println("==============================");
             System.out.print("Enter your choice: ");
 
-           choice = getValidInteger(input);
+        choice = getValidInteger(input);
 
             switch (choice) {
 
@@ -97,57 +97,100 @@ public class BookingApp {
                     int seatNumber;
                     int bookingChoice;
 
-                    do {
-                        System.out.println("\n===== BOOK A TICKET =====");
+       // Store the selected tickets
+        Ticket[] selectedTickets = new Ticket[10];
+            int selectedCount = 0;
 
-                        // Display available seats
-                        displayTickets(musicFestivalTickets);
+        do {
+            System.out.println("\n===== BOOK A TICKET =====");
 
-                        System.out.print("\nSelect a seat (1-10): ");
-                        seatNumber = getValidInteger(input);
+        // Display available seats
+        displayTickets(musicFestivalTickets);
 
-                        if (seatNumber < 1 || seatNumber > 10) {
-                            System.out.println("Invalid seat number!");
-                            bookingChoice = 2;
-                            continue;
-                        }
+        System.out.print("\nSelect a seat (1-10) or enter 0 to finish: ");
+        seatNumber = getValidInteger(input);
 
-                        // Get selected ticket
-                        Ticket selectedTicket =
-                                musicFestivalTickets[seatNumber - 1];
+       // Stop selecting seats
+        if (seatNumber == 0) {
 
-                        System.out.println("\n===== SELECTED TICKET =====");
-                        selectedTicket.displayTicketInfo();
+        break;
+    }
 
-                        System.out.println("\n1. Confirm Booking");
-                        System.out.println("2. Choose Another Seat");
-                        System.out.print("Enter choice: ");
-                        bookingChoice = getValidInteger(input);
+        // Validate seat number
+        if (seatNumber < 1 || seatNumber > 10) {
+            System.out.println("Invalid seat number!");
+            continue;
+    }
 
-                        if (bookingChoice == 1) {
+        // Get selected ticket
+        Ticket selectedTicket = musicFestivalTickets[seatNumber - 1];
 
-                            if (selectedTicket.getBookingStatus()
-                                    .equalsIgnoreCase("Open")) {
+    // Check if seat is already booked
+        if (selectedTicket.getBookingStatus().equalsIgnoreCase("Booked")) {
+        System.out.println("Sorry! This seat is already booked.");
+        continue;
+    }
 
-                                Bookable ticket = (Bookable) selectedTicket;
-                                ticket.book();
+        // Check if seat was already selected
+        boolean alreadySelected = false;
 
-                                displayBookingSummary(
-                                        selectedTicket,
-                                        selectedTimeSlot
-                                );
+        for (int i = 0; i < selectedCount; i++) {
+            if (selectedTickets[i].getSeatNumber() == seatNumber) {
+            alreadySelected = true;
+            break;
+        }
+    }
 
-                            } else {
-                                System.out.println("This seat is already booked!");
-                                bookingChoice = 2;
-                            }
+        if (alreadySelected) {
+            System.out.println("You have already selected this seat!");
+        continue;
+    }
 
-                        } else if (bookingChoice != 2) {
-                            System.out.println("Invalid choice!");
-                            bookingChoice = 2;
-                        }
+    // Add ticket to selected tickets
+    selectedTickets[selectedCount] = selectedTicket;
+    selectedCount++;
 
-                    } while (bookingChoice == 2);
+    System.out.println("Seat " + seatNumber + " added successfully!");
+
+} while (seatNumber != 0);
+
+// Check if user selected any seats
+if (selectedCount > 0) {
+
+    System.out.println("\n===== SELECTED SEATS =====");
+
+    for (int i = 0; i < selectedCount; i++) {
+        selectedTickets[i].displayTicketInfo();
+        System.out.println("------------------------");
+    }
+
+    System.out.println("1. Confirm Booking");
+    System.out.println("2. Cancel Booking");
+    System.out.print("Enter choice: ");
+
+    bookingChoice = getValidInteger(input);
+
+    if (bookingChoice == 1) {
+
+        // Book all selected tickets
+        for (int i = 0; i < selectedCount; i++) {
+            Bookable ticket = (Bookable) selectedTickets[i];
+            ticket.book();
+        }
+
+        displayBookingSummary(
+                selectedTickets,
+                selectedCount,
+                selectedTimeSlot
+        );
+
+    } else {
+        System.out.println("Booking cancelled!");
+    }
+
+} else {
+    System.out.println("No seats selected.");
+}
 
                     break;
 
@@ -200,24 +243,38 @@ public class BookingApp {
         System.out.println("==============================================");
     }
 
-    // Displays booking summary
-    public static void displayBookingSummary(Ticket ticket, String timeSlot) {
+   // Displays multiple booking summary
+public static void displayBookingSummary(
+        Ticket[] tickets, int count, String timeSlot) {
 
-        System.out.println("\n================================");
-        System.out.println("        BOOKING SUMMARY");
-        System.out.println("================================");
+    double totalAmount = 0;
 
-        System.out.println("Event: Music Festival");
-        System.out.println("Time Slot: " + timeSlot);
-        System.out.println("Seat Number: " + ticket.getSeatNumber());
-        System.out.println("Ticket Type: " + ticket.getTicketType());
-        System.out.println("Booking Status: " + ticket.getBookingStatus());
+    System.out.println("\n================================");
+    System.out.println("        BOOKING SUMMARY");
+    System.out.println("================================");
 
-        System.out.println("--------------------------------");
-        System.out.printf("Total Amount: %.2f%n", ticket.getPrice());
-        System.out.println("================================");
-        System.out.println("Thank you for booking with us!");
+    System.out.println("Event: Music Festival");
+    System.out.println("Time Slot: " + timeSlot);
+
+    System.out.println("\nSelected Tickets:");
+
+    for (int i = 0; i < count; i++) {
+
+        System.out.println("------------------------");
+        System.out.println("Seat Number: " + tickets[i].getSeatNumber());
+        System.out.println("Ticket Type: " + tickets[i].getTicketType());
+        System.out.println("Booking Status: " + tickets[i].getBookingStatus());
+        System.out.printf("Price: ₱%.2f%n", tickets[i].getPrice());
+
+        totalAmount += tickets[i].getPrice();
     }
+
+    System.out.println("--------------------------------");
+    System.out.println("Total Tickets: " + count);
+    System.out.printf("Total Amount: ₱%.2f%n", totalAmount);
+    System.out.println("================================");
+    System.out.println("Thank you for booking with us!");
+}
     public static int getValidInteger(Scanner input) {
 
         while (!input.hasNextInt()) {
