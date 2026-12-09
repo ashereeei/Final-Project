@@ -28,6 +28,7 @@ public class BookingApp {
 
         do {
             System.out.println("\n===== VIEW SEATS =====");
+            System.out.println("Select time slot");
             System.out.println("1. 9:00 AM");
             System.out.println("2. 1:00 PM");
             System.out.println("3. 5:00 PM");
@@ -50,22 +51,44 @@ public class BookingApp {
         break;
 
     case 2:
-        int seatNumber;
+    int seatNumber;
+    int bookingChoice;
 
-        do {
-            System.out.println("\n===== BOOK A TICKET =====");
-            System.out.print("Enter seat number (1-10): ");
-            seatNumber = input.nextInt();
+    do {
+        System.out.println("\n===== BOOK A TICKET =====");
 
-            if (seatNumber < 1 || seatNumber > 10) {
-                System.out.println("Invalid seat number! Please try again.");
-            }
+        // Display available seats
+        displayTickets(musicFestivalTickets);
 
-        } while (seatNumber < 1 || seatNumber > 10);
+        System.out.print("\nSelect a seat (1-10): ");
+        seatNumber = input.nextInt();
 
-        System.out.println("Valid seat number!");
+        if (seatNumber < 1 || seatNumber > 10) {
+            System.out.println("Invalid seat number!");
+            bookingChoice = 2;
+            continue;
+        }
 
-        break;
+        System.out.println("\nSelected Seat: " + seatNumber);
+        System.out.println("1. Confirm Booking");
+        System.out.println("2. Choose Another Seat");
+        System.out.print("Enter choice: ");
+        bookingChoice = input.nextInt();
+
+        if (bookingChoice == 1) {
+            Bookable ticket =
+                (Bookable) musicFestivalTickets[seatNumber - 1];
+
+            ticket.book();
+        } else if (bookingChoice != 2) {
+            System.out.println("Invalid choice!");
+            bookingChoice = 2;
+        }
+
+    } while (bookingChoice == 2);
+
+    break;
+
 
     case 3:
         System.out.println("Thank you for using our system!");
