@@ -6,8 +6,12 @@ public class BookingApp {
 
         Scanner input = new Scanner(System.in);
 
-        // Create ticket array
-        Ticket[] musicFestivalTickets = createTickets();
+        // Create separate ticket arrays for each time slot
+        Ticket[][] timeSlotTickets = new Ticket[3][];
+
+        timeSlotTickets[0] = createTickets(); // 9:00 AM
+        timeSlotTickets[1] = createTickets(); // 1:00 PM
+        timeSlotTickets[2] = createTickets(); // 5:00 PM
 
         int choice;
         String selectedTimeSlot = "";
@@ -46,7 +50,12 @@ public class BookingApp {
 
                     } while (viewChoice < 1 || viewChoice > 4);
 
-                    if (viewChoice == 1 || viewChoice == 2 || viewChoice == 3) {
+                    if (viewChoice >= 1 && viewChoice <= 3) {
+
+                        // Get tickets for the selected time slot
+                        Ticket[] musicFestivalTickets =
+                                timeSlotTickets[viewChoice - 1];
+
                         System.out.println("\nAvailable Seats:");
                         displayTickets(musicFestivalTickets);
                     }
@@ -81,6 +90,10 @@ public class BookingApp {
                         selectedTimeSlot = "5:00 PM";
                     }
 
+                    // Get tickets for the selected time slot
+                    Ticket[] musicFestivalTickets =
+                            timeSlotTickets[timeChoice - 1];
+
                     int seatNumber;
                     int bookingChoice;
 
@@ -101,7 +114,7 @@ public class BookingApp {
 
                         // Get selected ticket
                         Ticket selectedTicket =
-                            musicFestivalTickets[seatNumber - 1];
+                                musicFestivalTickets[seatNumber - 1];
 
                         System.out.println("\n===== SELECTED TICKET =====");
                         selectedTicket.displayTicketInfo();
@@ -113,12 +126,16 @@ public class BookingApp {
 
                         if (bookingChoice == 1) {
 
-                            if (selectedTicket.getBookingStatus().equalsIgnoreCase("Open")) {
+                            if (selectedTicket.getBookingStatus()
+                                    .equalsIgnoreCase("Open")) {
 
                                 Bookable ticket = (Bookable) selectedTicket;
                                 ticket.book();
 
-                                displayBookingSummary(selectedTicket, selectedTimeSlot);
+                                displayBookingSummary(
+                                        selectedTicket,
+                                        selectedTimeSlot
+                                );
 
                             } else {
                                 System.out.println("This seat is already booked!");
@@ -173,7 +190,7 @@ public class BookingApp {
         System.out.println("==============================================");
 
         for (Ticket ticket : tickets) {
-            System.out.printf("%-12d %-15s %-12s %-10.2f%n",
+            System.out.printf("%-12d %-15s %-12s ₱%-10.2f%n",
                     ticket.getSeatNumber(),
                     ticket.getBookingStatus(),
                     ticket.getTicketType(),
@@ -197,7 +214,7 @@ public class BookingApp {
         System.out.println("Booking Status: " + ticket.getBookingStatus());
 
         System.out.println("--------------------------------");
-        System.out.printf("Total Amount: %.2f%n", ticket.getPrice());
+        System.out.printf("Total Amount: ₱%.2f%n", ticket.getPrice());
         System.out.println("================================");
         System.out.println("Thank you for booking with us!");
     }
