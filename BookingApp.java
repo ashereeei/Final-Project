@@ -101,22 +101,40 @@ public class BookingApp {
 
         input.close();
     }
+    
 
   //tickets
   public static Ticket[] createTickets() {
-    Ticket[] tickets = new Ticket[10];
 
-    for (int i = 0; i < tickets.length; i++) {
-        tickets[i] = new RegularTicket(i + 1, "Open");
+        Ticket[] tickets = new Ticket[10];
+
+        for (int i = 0; i < tickets.length; i++) {
+
+            if (i < 5) {
+                tickets[i] = new RegularTicket(i + 1, "Open");
+            } else {
+                tickets[i] = new VIPTicket(i + 1, "Open");
+            }
+        }
+
+        return tickets;
     }
-
-    return tickets;
-}
-//Display Method
 public static void displayTickets(Ticket[] tickets) {
+
+    System.out.println("\n==============================================");
+    System.out.printf("%-12s %-15s %-12s %-10s%n",
+            "Seat Number", "Status", "Ticket Type", "Price");
+    System.out.println("==============================================");
+
     for (Ticket ticket : tickets) {
-        System.out.println("Seat: " + ticket.getSeatNumber()
-            + " | Status: " + ticket.getBookingStatus());
+        System.out.printf("%-12d %-15s %-12s %-10.2f%n",
+                ticket.getSeatNumber(),
+                ticket.getBookingStatus(),
+                ticket.getTicketType(),
+                ticket.getPrice());
     }
-} 
+
+    System.out.println("==============================================");
 }
+} 
+
