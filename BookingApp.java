@@ -26,7 +26,7 @@ public class BookingApp {
             System.out.println("==============================");
             System.out.print("Enter your choice: ");
 
-            choice = input.nextInt();
+           choice = getValidInteger(input);
 
             switch (choice) {
 
@@ -42,7 +42,7 @@ public class BookingApp {
                         System.out.println("4. Back to Main Menu");
 
                         System.out.print("Select time slot: ");
-                        viewChoice = input.nextInt();
+                        viewChoice = getValidInteger(input);
 
                         if (viewChoice < 1 || viewChoice > 4) {
                             System.out.println("Invalid entry! Please try again.");
@@ -74,7 +74,7 @@ public class BookingApp {
                         System.out.println("3. 5:00 PM");
                         System.out.print("Select time slot: ");
 
-                        timeChoice = input.nextInt();
+                        timeChoice = getValidInteger(input);
 
                         if (timeChoice < 1 || timeChoice > 3) {
                             System.out.println("Invalid time slot! Try again.");
@@ -104,7 +104,7 @@ public class BookingApp {
                         displayTickets(musicFestivalTickets);
 
                         System.out.print("\nSelect a seat (1-10): ");
-                        seatNumber = input.nextInt();
+                        seatNumber = getValidInteger(input);
 
                         if (seatNumber < 1 || seatNumber > 10) {
                             System.out.println("Invalid seat number!");
@@ -122,7 +122,7 @@ public class BookingApp {
                         System.out.println("\n1. Confirm Booking");
                         System.out.println("2. Choose Another Seat");
                         System.out.print("Enter choice: ");
-                        bookingChoice = input.nextInt();
+                        bookingChoice = getValidInteger(input);
 
                         if (bookingChoice == 1) {
 
@@ -190,7 +190,7 @@ public class BookingApp {
         System.out.println("==============================================");
 
         for (Ticket ticket : tickets) {
-            System.out.printf("%-12d %-15s %-12s ₱%-10.2f%n",
+            System.out.printf("%-12d %-15s %-12s %-10.2f%n",
                     ticket.getSeatNumber(),
                     ticket.getBookingStatus(),
                     ticket.getTicketType(),
@@ -214,8 +214,18 @@ public class BookingApp {
         System.out.println("Booking Status: " + ticket.getBookingStatus());
 
         System.out.println("--------------------------------");
-        System.out.printf("Total Amount: ₱%.2f%n", ticket.getPrice());
+        System.out.printf("Total Amount: %.2f%n", ticket.getPrice());
         System.out.println("================================");
         System.out.println("Thank you for booking with us!");
     }
+    public static int getValidInteger(Scanner input) {
+
+        while (!input.hasNextInt()) {
+            System.out.println("Invalid input! Please enter a number.");
+            input.next();
+            System.out.print("Try again: ");
+        }
+
+        return input.nextInt();
+}
 }
