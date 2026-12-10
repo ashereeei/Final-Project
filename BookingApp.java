@@ -13,8 +13,12 @@ public class BookingApp {
         timeSlotTickets[1] = createTickets(); // 1:00 PM
         timeSlotTickets[2] = createTickets(); // 5:00 PM
 
+        System.out.print("Enter your name: ");
+        String customerName = input.nextLine();
+
         int choice;
         String selectedTimeSlot = "";
+        String eventDate = "December 20, 2026";
 
         do {
             System.out.println("\n==============================");
@@ -181,7 +185,9 @@ if (selectedCount > 0) {
         displayBookingSummary(
                 selectedTickets,
                 selectedCount,
-                selectedTimeSlot
+                selectedTimeSlot,
+                eventDate,
+                customerName
         );
 
     } else {
@@ -245,7 +251,7 @@ if (selectedCount > 0) {
 
    // Displays multiple booking summary
 public static void displayBookingSummary(
-        Ticket[] tickets, int count, String timeSlot) {
+        Ticket[] tickets, int count, String timeSlot, String eventDate, String customerName) {
 
     double totalAmount = 0;
 
@@ -253,7 +259,9 @@ public static void displayBookingSummary(
     System.out.println("        BOOKING SUMMARY");
     System.out.println("================================");
 
+    System.out.println("Customer Name: " + customerName);
     System.out.println("Event: Music Festival");
+    System.out.println("Event Date: " + eventDate);
     System.out.println("Time Slot: " + timeSlot);
 
     System.out.println("\nSelected Tickets:");
@@ -264,14 +272,14 @@ public static void displayBookingSummary(
         System.out.println("Seat Number: " + tickets[i].getSeatNumber());
         System.out.println("Ticket Type: " + tickets[i].getTicketType());
         System.out.println("Booking Status: " + tickets[i].getBookingStatus());
-        System.out.printf("Price: ₱%.2f%n", tickets[i].getPrice());
+        System.out.printf("Price: %.2f%n", tickets[i].getPrice());
 
         totalAmount += tickets[i].getPrice();
     }
 
     System.out.println("--------------------------------");
     System.out.println("Total Tickets: " + count);
-    System.out.printf("Total Amount: ₱%.2f%n", totalAmount);
+    System.out.printf("Total Amount: %.2f%n", totalAmount);
     System.out.println("================================");
     System.out.println("Thank you for booking with us!");
 }
