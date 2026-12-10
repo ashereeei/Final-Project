@@ -1,3 +1,4 @@
+package model;
 public abstract class Ticket {
     private int seatNumber;
     private String bookingStatus;
