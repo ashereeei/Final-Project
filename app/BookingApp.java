@@ -1,3 +1,7 @@
+package app;
+
+import model.*;
+import contracts.Bookable;
 import java.util.Scanner;
 
 public class BookingApp {
@@ -13,7 +17,12 @@ public class BookingApp {
         timeSlotTickets[1] = createTickets(); // 1:00 PM
         timeSlotTickets[2] = createTickets(); // 5:00 PM
 
-        System.out.print("Enter your name: ");
+        System.out.println("\n==============================");
+        System.out.println("      EVENT TICKET BOOKING");
+        System.out.println("==============================");
+        System.out.println("========Music Festival========");
+
+        System.out.print("\nEnter your name: ");
         String customerName = input.nextLine();
 
         int choice;
@@ -21,10 +30,7 @@ public class BookingApp {
         String eventDate = "December 20, 2026";
 
         do {
-            System.out.println("\n==============================");
-            System.out.println("       EVENT TICKET BOOKING");
-            System.out.println("==============================");
-            System.out.println("1. View Seats");
+            System.out.println("\n1. View Seats");
             System.out.println("2. Book Seats");
             System.out.println("3. Exit");
             System.out.println("==============================");
