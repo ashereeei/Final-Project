@@ -3,7 +3,7 @@ public abstract class Ticket {
     private String bookingStatus;
 
     //Constructors
-   public Ticket(int seatNumber, String bookingStatus) {
+    public Ticket(int seatNumber, String bookingStatus) {
         if (seatNumber > 0) {
             this.seatNumber = seatNumber;
         } else {
@@ -19,7 +19,7 @@ public abstract class Ticket {
     }
     //Setters & Getters
     public void setSeatNumber(int number) {
-     if (number > 0) {
+    if (number > 0) {
             this.seatNumber= number;
         } else {
             System.out.println("Invalid Seat Number.Number must be greater than 0.");
@@ -29,23 +29,23 @@ public abstract class Ticket {
         return seatNumber;
     }
     public void setBookingStatus(String bookingStatus) {
-     if (bookingStatus != null &&
+    if (bookingStatus != null &&
         (bookingStatus.equalsIgnoreCase("Open") ||
         bookingStatus.equalsIgnoreCase("Booked"))) {
         this.bookingStatus = bookingStatus;
-       } else {
+    } else {
         System.out.println("Invalid booking status.");
-       }
     }
+}
     public String getBookingStatus() {
         return bookingStatus;
     }
-   public void displayTicketInfo() {
+    public void displayTicketInfo() {
     System.out.println("Seat Number: " + seatNumber);
     System.out.println("Booking Status: " + bookingStatus);
     System.out.println("Ticket Type: " + getTicketType());
     System.out.println("Price: " + getPrice());
 }
-   public abstract double getPrice();
-   public abstract String getTicketType();
+    public abstract double getPrice();
+    public abstract String getTicketType();
 }
